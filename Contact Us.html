@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+   .navbar {
+            background: #b80000;
+            padding: 10px 0;
+        }
+        .navbar-nav .nav-link {
+            color: #ffffff !important;
+            font-weight: 600;
+            margin: 0 15px;
+        }
+        .navbar-nav .nav-link.active {
+            color: #ffe45c !important;
+        }
+
+        .search-box {
+            width: 250px;
+        }
+        .search-box input {
+            border-radius: 8px;
+            padding-left: 12px;
+        }
+
+.location-input {
+        border-right: 0;
+        background: #f7f7f7;
+        padding: 12px 15px;
+    }
+    .btn-find {
+        background: #c40000;
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 0;
+    }
+    .filter-btn, .view-btn {
+        padding: 12px 20px;
+        border: 1px solid #d1d1d1;
+        border-radius: 8px;
+        background: #fff;
+    }
+    .view-btn.active {
+        background: #c40000;
+        color: #fff;
+        border-color: #c40000;
+    }
+
+ /* Sidebar */
+    .summary-box {
+        background: #eaeaea;
+        padding: 25px;
+        min-height: 100vh;
+    }
+    .summary-card {
+        background: white;
+        padding: 20px;
+        border: 1px solid #ccc;
+    }
+    .summary-card h5 {
+        font-weight: bold;
+    }
+    .summary-card .step {
+        padding: 10px 0;
+        font-size: 15px;
+    }
+
+    /* Location Cards */
+    .location-card {
+        background: #f3f3f3;
+        border: 1px solid #dedede;
+        padding: 15px;
+    }
+    .location-title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+    .btn-blood {
+        background: #c40000;
+        color: #fff;
+        padding: 8px 25px;
+    }
+    .btn-organ {
+        background: #dca45c;
+        color: black;
+        padding: 8px 25px;
+    }
+    .btn-login {
+        background: #c40000;
+        color: #fff;
+        padding: 8px 20px;
+    }
+
+
+    h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .line {
+        width: 30%;
+        height: 1px;
+        background: #ccc;
+        margin-bottom: 30px;
+    }
+
+    .contact-text {
+        font-size: 17px;
+        line-height: 1.7;
+        white-space: pre-line; /* keeps your line breaks */
+    }
+
+
+.footer {
+    background: #c11212;
+    color: #fff;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-col {
+    width: 220px;
+}
+
+.footer-col h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer-col a {
+    display: block;
+    text-decoration: none;
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-col a:hover {
+    text-decoration: underline;
+}
+
+.footer-col p {
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 0.9;
+}
+
+.icon {
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+hr {
+    margin: 32px 0;
+    border: 0;
+    height: 1px;
+    background: #ffffff77;
+}
+
+.social-icons {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.social-icons span {
+    font-size: 22px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+.social-icons span:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    text-align: left;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="#">
+            <img src="logo_bld-removebg-preview.png"
+                 width="110">
+        </a>
+
+        <!-- Toggle Button -->
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Content -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- Center Menu -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="About Us.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="Looking For Blood.html">Looking For Blood</a></li>
+                <li class="nav-item"><a class="nav-link" href="Organ Donation.html">Organ Donation</a></li>
+                <li class="nav-item"><a class="nav-link active" href="Contact Us.html">Contact Us</a></li>
+            </ul>
+
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" class="form-control" placeholder="Search">
+            </div>
+
+        </div>
+    </div>
+</nav><br>
+
+
+  <h2 class="mb-4 fw-bold">Locations</h2>
+
+  <div class="container-fluid">
+      <div class="row g-3 align-items-center">
+
+          <!-- Input + Find -->
+          <div class="col-lg-4 col-md-6 d-flex">
+              <input type="text" class="form-control location-input" value="New Zealand, Wellington Region, 87">
+              <button class="btn btn-find">Find</button>
+          </div>
+
+          <!-- Show Filters -->
+          <div class="col-lg-3 col-md-6">
+              <button class="filter-btn w-100 d-flex justify-content-between align-items-center">
+                  <span><i class="bi bi-funnel"></i> Show Filters</span>
+                  <i class="bi bi-chevron-down"></i>
+              </button>
+          </div>
+
+          <!-- List / Map Toggle -->
+          <div class="col-lg-3 col-md-6 d-flex">
+              <button class="view-btn flex-fill">
+                  <i class="bi bi-list-ul"></i> List
+              </button>
+              <button class="view-btn active flex-fill">
+                  <i class="bi bi-geo-alt-fill"></i> Map
+              </button>
+          </div>
+
+      </div>
+  </div><br>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Left Sidebar -->
+        <div class="col-md-3 summary-box">
+            <div class="summary-card">
+
+                <h5>Appointment</h5>
+                <hr>
+
+                <div class="step fw-bold">
+                    <i class="bi bi-geo-alt-fill me-2"></i> Location
+                </div>
+
+                <div class="step text-muted">
+                    <i class="bi bi-calendar-date me-2"></i> Date & Time
+                </div>
+
+                <div class="step text-muted">
+                    <i class="bi bi-arrow-right me-2"></i> Review your booking
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content -->
+        <div class="col-md-9 p-4">
+
+            <!-- Sort Button -->
+            <div class="d-flex justify-content-end mb-3">
+                <button class="btn btn-outline-dark">Shortest Distance</button>
+            </div>
+
+            <!-- LOCATION 1 -->
+            <div class="location-card mb-4">
+                <div class="row g-3">
+
+                    <!-- Map -->
+                    <div class="col-md-4">
+                        <img src="staticmap.png" alt="staticmap" class="img-fluid rounded">
+                    </div>
+
+                    <!-- Details -->
+                    <div class="col-md-8">
+                        <div class="location-title">WEL Mobile - Chennai</div>
+                        <div class="text-muted">
+                            Queen Street Chapel, 541 Queen Street, Levin, Chennai
+                        </div>
+
+                        <div class="mt-3">
+                            <button class="btn btn-blood me-2">Blood</button>
+                            <button class="btn btn-organ">Organ</button>
+                        </div>
+
+                        <div class="mt-3 fw-bold">Next Available Dates</div>
+
+                        <div class="d-flex mt-2">
+                            <select class="form-select w-auto me-2">
+                                <option>Wed, 25 May</option>
+                                <option>Thu, 26 May</option>
+                            </select>
+                            <button class="btn btn-login">Login</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- LOCATION 2 -->
+            <div class="location-card mb-4">
+                <div class="row g-3">
+
+                    <!-- Map -->
+                    <div class="col-md-4">
+                        <img src="staticmap.png" alt="staticmap" class="img-fluid rounded">
+                    </div>
+
+                    <!-- Details -->
+                    <div class="col-md-8">
+                        <div class="location-title">WEL Mobile - Delhi</div>
+                        <div class="text-muted">
+                            Queen Street Chapel, 541 Queen Street, Levin, Delhi
+                        </div>
+
+                        <div class="mt-3">
+                            <button class="btn btn-blood me-2">Blood</button>
+                            <button class="btn btn-organ">Organ</button>
+                        </div>
+
+                        <div class="mt-3 fw-bold">Next Available Dates</div>
+
+                        <div class="d-flex mt-2">
+                            <select class="form-select w-auto me-2">
+                                <option>Sat, 29 May</option>
+                                <option>Sun, 30 May</option>
+                            </select>
+                            <button class="btn btn-login">Login</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div><br><br><hr>
+
+
+<h2>Contact Details</h2><br>
+<div class="line"></div>
+
+<div class="contact-text">
+Center For Development of Advanced Computing
+C-56/1, Anusandhan Bhawan , Sector-62, Noida, Uttar Pardesh-201307
+9650816031
+eraktkosh[at]cdac[dot]in
+
+For Administrative queries
+Blood Cell, National Health Mission
+Ministry of Health & Family Welfare, New Delhi-110011
+</div>
+<br>
+
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Looking for Blood</a>
+            <a href="#">Blood Availability</a>
+            <a href="#">Blood Bank Directory</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Services</h3>
+            <a href="#">Want to Donate Blood</a>
+            <a href="#">Blood Donation Camps</a>
+            <a href="#">Donor Login</a>
+            <a href="#">About Blood Donation</a>
+            <a href="#">Register VBD Camp</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Other Links</h3>
+            <a href="#">Blood Bank Login</a>
+            <a href="#">Add your Blood Bank</a>
+        </div>
+
+        <div class="footer-col contact">
+            <h3>Contact Info</h3>
+
+            <p><span class="icon">📍</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+
+            <p><span class="icon">📞</span> +91-869-011-0011</p>
+
+            <p><span class="icon">✉️</span> bookingorgans@gmail.com</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">© 2008–2025 Organs booking service. All Rights Reserved</p>
+
+    <div class="social-icons">
+        <span>📸</span>
+        <span>🐦</span>
+        <span>❌</span>
+        <span>📘</span>
+    </div>
+</footer>
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+</body>
+</html>

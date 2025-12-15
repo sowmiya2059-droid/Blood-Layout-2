@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+   .navbar {
+            background: #b80000;
+            padding: 10px 0;
+        }
+        .navbar-nav .nav-link {
+            color: #ffffff !important;
+            font-weight: 600;
+            margin: 0 15px;
+        }
+        .navbar-nav .nav-link.active {
+            color: #ffe45c !important;
+        }
+
+        .search-box {
+            width: 250px;
+        }
+        .search-box input {
+            border-radius: 8px;
+            padding-left: 12px;
+        }
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fdeaea; /* light pink */
+}
+
+.donate-section{
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.donate-section h2{
+    font-size: 32px;
+    color: #c40000;    /* dark red */
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.donate-section p{
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+.donor-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.donor-img img {
+    width: 100%;
+    max-width: 550px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.donor-content {
+    max-width: 550px;
+}
+
+.donor-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.donor-content ul {
+    list-style: disc;
+    margin-left: 20px;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .donor-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .donor-content ul {
+        text-align: left;
+    }
+}
+
+.donate-section {
+    background: #fcecec; /* light pink background */
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.donate-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.donate-section p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 10px auto;
+}
+
+.donate-section a {
+    color: #000;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.organ-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.organ-text {
+    flex: 1;
+}
+
+.organ-text h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.organ-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.organ-img img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .organ-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .organ-img img {
+        max-width: 100%;
+    }
+
+    .organ-text p {
+        text-align: left;
+    }
+}
+
+.faq-section {
+    background: #fdecec; /* light pink background */
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.faq-section h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.faq-item h3,
+.faq-question {
+    color: #c40000; /* red text */
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.faq-item p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.booking-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* LEFT SIDE */
+.booking-left h2 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.booking-left p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* SEARCH BOX */
+.search-box1 {
+    display: flex;
+    align-items: center;
+    border: 1px solid #888;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 480px;
+}
+
+.search-box1 input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-box1 .icon {
+    background: #ddd;
+    padding: 12px 15px;
+    font-size: 20px;
+    border-left: 1px solid #aaa;
+}
+
+.book-btn {
+    background: #c90a0a;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* RIGHT SIDE */
+.booking-right {
+    display: flex;
+    gap: 50px;
+}
+
+.right-box {
+    max-width: 300px;
+}
+
+.right-box h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.right-box p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.arrow-link {
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    color: #000;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .booking-section {
+        flex-direction: column;
+    }
+
+    .booking-right {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+
+ 
+.footer {
+    background: #c11212;
+    color: #fff;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-col {
+    width: 220px;
+}
+
+.footer-col h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer-col a {
+    display: block;
+    text-decoration: none;
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-col a:hover {
+    text-decoration: underline;
+}
+
+.footer-col p {
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 0.9;
+}
+
+.icon {
+    font-size: 16px;
+    margin-right: 8px;
+}
+
+hr {
+    margin: 32px 0;
+    border: 0;
+    height: 1px;
+    background: #ffffff77;
+}
+
+.social-icons {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.social-icons span {
+    font-size: 22px;
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+.social-icons span:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    text-align: left;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-col {
+        width: 100%;
+    }
+}
+        
+
+</style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="#">
+            <img src="logo_bld-removebg-preview.png"
+                 width="110">
+        </a>
+
+        <!-- Toggle Button -->
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Content -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- Center Menu -->
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="About Us.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="Looking For Blood.html">Looking For Blood</a></li>
+                <li class="nav-item"><a class="nav-link active" href="Organ Donation.html">Organ Donation</a></li>
+                <li class="nav-item"><a class="nav-link" href="Contact Us.html">Contact Us</a></li>
+            </ul>
+
+            <!-- Search -->
+            <div class="search-box">
+                <input type="text" class="form-control" placeholder="Search">
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<section class="donate-section">
+
+    <h2>Ways To Donate Tissues And <br> Organs</h2>
+
+    <p>Organ Transplants Can Be Life-Saving And Can Dramatically Improve The Quality Of Life For People Who Receive Them.</p>
+
+</section>
+
+<div class="donor-section">
+    <div class="donor-img">
+        <img src="hip-bone.jpg" alt="hip-bone">
+    </div>
+
+    <div class="donor-content">
+        <h1>Register To Become A Hip Bone Donor</h1>
+
+        <p class="subtitle">To Become A Hip Bone Donor, You Must:</p>
+
+        <ul>
+            <li>Be Over 18 Years Old</li>
+            <li>Be Free Of Cancer For The Last Five Years</li>
+            <li>Meet The Additional Criteria Presented In Your Health Assessment With One Of Our Friendly Team</li>
+        </ul>
+    </div>
+</div>
+
+<section class="donate-section">
+    <h2>How Do I Donate?</h2>
+
+    <p>
+        Bone Donor Health Assessment Hours Are Monday To Friday From 10:00 Am To 6:30 Pm. 
+        Please Allow Up To 30 Minutes To Complete The Health Assessment Over The Phone. 
+        If You're Eligible To Donate We Will Send You And Your Surgeon A Letter To Confirm This.
+    </p>
+
+    <p>
+        To View The Questions That Will Be Asked – 
+        <a href="#">Click Here</a>.
+    </p>
+
+    <p>
+        Additional Information Can Be Found In This 
+        <a href="#">Leaflet</a>.
+    </p>
+
+    <p>
+        Contact Us On 0800 2DONATE (0800 236 628). 
+        Or Email Us On 
+        <a href="mailto:Bonedonors@Nzblood.Co.Nz">Bonedonors@Nzblood.Co.Nz</a>.
+    </p>
+</section>
+
+<section class="organ-section">
+    <div class="organ-text">
+        <h2>Become An Organ Donor</h2>
+
+        <p>
+            Organ Transplants Can Be Life-Saving And Can Dramatically Improve The Quality Of Life For People Who Receive Them. 
+            In New Zealand It Is Possible To Donate Your Heart, Lungs, Liver, Kidney And Pancreas Following Your Death 
+            To Help Someone Who Is Very Ill Or Dying.
+        </p>
+
+        <p>
+            Organ Donation Is Only Possible When A Person Is On A Ventilator (Breathing Machine) In An Intensive Care Unit (ICU), 
+            Usually With Severe Brain Damage. Less Than 1% Of All Deaths Happen This Way.
+        </p>
+
+        <p>
+            If You Want To Be An Organ Or Tissue Donor In The Event Of Your Death, Have A Conversation With Your Family, 
+            Whānau Or Those People Closest To You And Let Them Know.
+        </p>
+
+        <p>
+            For More Information About Organ Donation Visit Www.Donor.Co.Nz Or Phone 0800 4 DONOR.
+        </p>
+    </div>
+
+    <div class="organ-img">
+        <img src="istockphoto-1439788224-612x612.jpg" alt="istockphoto-1439788224-612x612">
+    </div>
+</section>
+
+<section class="faq-section">
+    <h2>Frequently Asked Questions about Organ Donation</h2>
+
+    <div class="faq-item">
+        <h3>Can I register to become an organ donor?</h3>
+        <p>
+            When applying for or renewing your driver licence, it is possible to tick a box and have ‘DONOR’ printed 
+            on your licence. However this is only an indication of your interest in being an organ or tissue donor, 
+            it is not an official organ donation register.
+        </p>
+        <p>
+            The most important thing you can do is have a conversation about donation with your family, whānau or 
+            those people closest to you and let them know your wishes. If you are ever in a situation where donation 
+            is possible, doctors will discuss donation with your family and ask your family about your wishes.
+        </p>
+    </div>
+
+    <h3 class="faq-question">If I become an organ donor, will I have to donate everything?</h3>
+
+    <h3 class="faq-question">Am I too old to be an organ donor?</h3>
+</section>
+
+<section class="booking-section">
+
+    <div class="booking-left">
+        <h2>Book now to donate</h2>
+        <p>or contact us online or call us on 0800 448 325</p>
+
+        <div class="search-box1">
+            <input type="text" placeholder="Search address or unicode">
+            <span class="icon">📍</span>
+            <button class="book-btn">Start Booking</button>
+        </div>
+    </div>
+
+    <div class="booking-right">
+
+        <div class="right-box">
+            <h3>Are you eligible?</h3>
+            <p>
+                Before you book an appointment, you’ll need to check if you’re able to donate
+                first by taking this basic eligibility quiz.
+                You'll be asked additional questions in person on the day of your donation.
+            </p>
+            <a href="#" class="arrow-link">→ Take the eligibility quiz</a>
+        </div>
+
+        <div class="right-box">
+            <h3>My Donor Portal</h3>
+            <p>
+                Have you already created a donor profile on our website or on our NZBS app?
+                Log in here to manage your donations.
+            </p>
+            <a href="#" class="arrow-link">→ Log in now</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Looking for Blood</a>
+            <a href="#">Blood Availability</a>
+            <a href="#">Blood Bank Directory</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Services</h3>
+            <a href="#">Want to Donate Blood</a>
+            <a href="#">Blood Donation Camps</a>
+            <a href="#">Donor Login</a>
+            <a href="#">About Blood Donation</a>
+            <a href="#">Register VBD Camp</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Other Links</h3>
+            <a href="#">Blood Bank Login</a>
+            <a href="#">Add your Blood Bank</a>
+        </div>
+
+        <div class="footer-col contact">
+            <h3>Contact Info</h3>
+
+            <p><span class="icon">📍</span> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+
+            <p><span class="icon">📞</span> +91-869-011-0011</p>
+
+            <p><span class="icon">✉️</span> bookingorgans@gmail.com</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="copyright">© 2008–2025 Organs booking service. All Rights Reserved</p>
+
+    <div class="social-icons">
+        <span>📸</span>
+        <span>🐦</span>
+        <span>❌</span>
+        <span>📘</span>
+    </div>
+</footer>
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+</body>
+</html>
